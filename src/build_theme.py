@@ -55,7 +55,7 @@ def render_header(variant: ThemeVariant) -> str:
         "/**\n"
         " * @name Vice City Theme Preservation\n"
         f" * @author {variant.author}\n"
-        " * @version 1.0.0\n"
+        " * @version 1.0.1\n"
         f" * @description {variant.description}\n"
         f" * @source {REPO_URL}\n"
         f" * @website {REPO_URL}\n"

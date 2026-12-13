@@ -1,7 +1,7 @@
 /**
  * @name Vice City Theme Preservation
  * @author Rockstar Games / Discord (Saved for BetterDiscord)
- * @version 1.0.0
+ * @version 1.0.1
  * @description Permanent BetterDiscord preservation of Discord's limited-time Vice City client theme and app icon (home button logo), including OldCord compatibility.
  * @source https://github.com/t1murmat/Vice-City-Theme-Preservation
  * @website https://github.com/t1murmat/Vice-City-Theme-Preservation
@@ -1336,8 +1336,23 @@ html.theme-light,
 .theme-light :is(.scheduledMessageBar_u2vyAM, [class^="scheduledMessageBar_"], [class*=" scheduledMessageBar_"]) {
     background: var(--background-gradient-lower, var(--background-base-lower));
 }
-:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"])::before {
-    content: unset;
+/* Remove Discord's dark/light bottom chat gradient fade above the message box and behind the typing/slowmode bar */
+:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"], [class^="form_"], [class*=" form_"])::before,
+:is(.formWithLoadedChatInput_z_gUBg, [class^="formWithLoadedChatInput_"], [class*=" formWithLoadedChatInput_"], [class^="form_"], [class*=" form_"])::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+:is([class^="chatGradient_"], [class*=" chatGradient_"], [class^="chatGradientBase_"], [class*=" chatGradientBase_"], [class^="typingGradientAtBottom_"], [class*=" typingGradientAtBottom_"], [class^="typingGradientNotAtBottom_"], [class*=" typingGradientNotAtBottom_"]) {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+form:is([class^="form_"], [class*=" form_"]),
+:is([class^="channelBottomBarArea_"], [class*=" channelBottomBarArea_"]),
+:is([class^="typing_"], [class*=" typing_"]) {
+    background: transparent !important;
+    background-color: transparent !important;
 }
 :is(.markup_ku1OHH, [class^="markup_"], [class*=" markup_"]) code {
     background: color-mix(in oklab, var(--background-code) 95%, var(--white));
