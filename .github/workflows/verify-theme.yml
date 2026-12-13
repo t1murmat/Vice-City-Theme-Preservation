@@ -1,0 +1,27 @@
+name: Verify Theme Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild theme files from src/
+        run: python src/build_theme.py
+
+      - name: Ensure built theme files are in sync with src/
+        run: git diff --exit-code ViceCity-BetterDiscord.theme.css ViceCity-Vencord.theme.css
+
+      - name: Run theme syntax and asset verification
+        run: python src/verify_theme.py
